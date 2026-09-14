@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SG Air — PSI & PM2.5</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --sky-1:#eef3f4;
+    --sky-2:#dfe8e8;
+    --ink:#1c2b2b;
+    --ink-soft:#4a5c5c;
+    --line:#c7d4d3;
+    --good:#3f7d5c;
+    --moderate:#a98a2b;
+    --unhealthy:#c1622f;
+    --v-unhealthy:#a33b3b;
+    --hazardous:#5f2740;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink);
+    background:linear-gradient(180deg,var(--sky-1),var(--sky-2) 60%,var(--sky-1));
+    min-height:100vh;
+    padding:0 0 4rem;
+  }
+  header{
+    padding:3.2rem 1.5rem 1.8rem;
+    max-width:920px;
+    margin:0 auto;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(2.1rem,5vw,3.2rem);
+    line-height:1.05;
+    margin:0 0 .5rem;
+    letter-spacing:-.01em;
+  }
+  .subline{
+    color:var(--ink-soft);
+    font-size:.85rem;
+    display:flex;
+    gap:1.2rem;
+    flex-wrap:wrap;
+  }
+  .subline span{white-space:nowrap;}
+  #dot{
+    display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:var(--good);margin-right:.4em;
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  main{max-width:920px;margin:0 auto;padding:0 1.5rem;}
+
+  .band-strip{
+    display:flex;height:6px;border-radius:3px;overflow:hidden;margin-bottom:2.2rem;
+  }
+  .band-strip div{flex:1;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .cell{
+    background:var(--card);
+    padding:1.3rem 1.1rem;
+    position:relative;
+  }
+  .cell.nat{
+    grid-column:1 / -1;
+    background:var(--ink);
+    color:#fff;
+    display:flex;
+    align-items:baseline;
+    gap:2.4rem;
+    flex-wrap:wrap;
+    padding:1.6rem 1.4rem;
+  }
+  .cell.nat .region-name{color:#a9bcbc;}
+  .region-name{
+    font-size:.72rem;
+    text-transform:lowercase;
+    letter-spacing:.02em;
+    color:var(--ink-soft);
+    margin-bottom:.6rem;
+    display:block;
+  }
+  .metric-row{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.25rem;}
+  .metric-row:last-child{margin-bottom:0;}
+  .num{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.9rem;
+    line-height:1;
+  }
+  .cell.nat .num{font-size:2.6rem;}
+  .unit{font-size:.68rem;color:var(--ink-soft);}
+  .cell.nat .unit{color:#a9bcbc;}
+  .metric-label{font-size:.65rem;color:var(--ink-soft);width:3.6rem;}
+  .cell.nat .metric-label{color:#7f9494;}
+  .band-tag{
+    display:inline-block;margin-top:.7rem;
+    font-size:.66rem;padding:.22em .6em;border-radius:3px;
+    color:#fff;
+  }
+
+  footer{
+    max-width:920px;margin:2.4rem auto 0;padding:0 1.5rem;
+    font-size:.72rem;color:var(--ink-soft);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+  }
+  a{color:inherit;}
+
+  .err{
+    max-width:920px;margin:2rem auto;padding:1rem 1.4rem;
+    background:#fff3f0;border:1px solid var(--unhealthy);border-radius:8px;
+    color:var(--unhealthy);font-size:.85rem;
+  }
+  .loading{padding:3rem 1.5rem;color:var(--ink-soft);font-size:.85rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>What's in the air<br>over Singapore</h1>
+  <div class="subline">
+    <span><span id="dot"></span><span id="updated">loading…</span></span>
+    <span>24-hr PSI &amp; 1-hr PM2.5, five regions, from NEA</span>
+  </div>
+</header>
+
+<main>
+  <div class="band-strip" id="bandStrip"></div>
+  <div id="content" class="loading">Fetching current readings…</div>
+</main>
+
+<footer>
+  <span>Source: data.gov.sg (NEA), updated every 15 min</span>
+  <span id="refreshNote">Auto-refreshes every 5 min</span>
+</footer>
+
+<script>
+const BANDS = [
+  { max: 50,  name: 'Good',            color: 'var(--good)' },
+  { max: 100, name: 'Moderate',        color: 'var(--moderate)' },
+  { max: 200, name: 'Unhealthy',       color: 'var(--unhealthy)' },
+  { max: 300, name: 'Very Unhealthy',  color: 'var(--v-unhealthy)' },
+  { max: Infinity, name: 'Hazardous',  color: 'var(--hazardous)' },
+];
+const REGIONS = ['north','south','east','west','central'];
+
+function bandFor(v){ return BANDS.find(b => v <= b.max); }
+
+function fmtTime(iso){
+  return new Date(iso).toLocaleString('en-SG', {
+    hour:'2-digit', minute:'2-digit', day:'2-digit', month:'short', hour12:false
+  });
+}
+
+function average(obj){
+  const vals = REGIONS.map(r => obj[r]).filter(v => typeof v === 'number');
+  return Math.round(vals.reduce((a,b)=>a+b,0) / vals.length);
+}
+
+async function load(){
+  const content = document.getElementById('content');
+  try{
+    const [psiRes, pmRes] = await Promise.all([
+      fetch('https://api-open.data.gov.sg/v2/real-time/api/psi'),
+      fetch('https://api-open.data.gov.sg/v2/real-time/api/pm25'),
+    ]);
+    const psiJson = await psiRes.json();
+    const pmJson = await pmRes.json();
+
+    const psiItem = psiJson.data.items[0];
+    const pmItem = pmJson.data.items[0];
+    const psi24 = psiItem.readings.psi_twenty_four_hourly;
+    const pm1h = pmItem.readings.pm25_one_hourly;
+
+    const natPsi = average(psi24);
+    const natPm = average(pm1h);
+    const natBand = bandFor(natPsi);
+
+    document.getElementById('updated').textContent =
+      `updated ${fmtTime(psiItem.updatedTimestamp)} SGT`;
+
+    // band strip
+    const strip = document.getElementById('bandStrip');
+    strip.innerHTML = BANDS.map(b => `<div style="background:${b.color}"></div>`).join('');
+
+    let html = `
+      <div class="grid">
+        <div class="cell nat">
+          <div>
+            <span class="region-name">national average</span>
+            <div class="metric-row">
+              <span class="num">${natPsi}</span><span class="unit">PSI (24h)</span>
+            </div>
+            <span class="band-tag" style="background:${natBand.color}">${natBand.name}</span>
+          </div>
+          <div>
+            <div class="metric-row">
+              <span class="num">${natPm}</span><span class="unit">µg/m³ PM2.5 (1h)</span>
+            </div>
+          </div>
+        </div>
+    `;
+
+    for(const r of REGIONS){
+      const p = psi24[r];
+      const pm = pm1h[r];
+      const b = bandFor(p);
+      html += `
+        <div class="cell">
+          <span class="region-name">${r}</span>
+          <div class="metric-row"><span class="num">${p}</span><span class="unit">PSI</span></div>
+          <div class="metric-row"><span class="num" style="font-size:1.2rem">${pm}</span><span class="unit">PM2.5 µg/m³</span></div>
+          <span class="band-tag" style="background:${b.color}">${b.name}</span>
+        </div>
+      `;
+    }
+    html += `</div>`;
+    content.innerHTML = html;
+    content.classList.remove('loading');
+  }catch(e){
+    content.innerHTML = `<div class="err">Couldn't reach NEA's data feed. ${e.message}. Retrying in 30s…</div>`;
+    setTimeout(load, 30000);
+  }
+}
+
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
