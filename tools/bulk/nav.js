@@ -2,6 +2,9 @@
 (function () {
   var tools = [
     ["video-bulk.html", "Video Bulk"],
+    ["audio-bulk.html", "Audio Bulk"],
+    ["image-bulk.html", "Image Bulk"],
+    ["pdf-bulk.html", "PDF Bulk"],
     ["art-bulk.html", "Art Bulk"],
   ];
   var nav = document.getElementById("tool-nav");

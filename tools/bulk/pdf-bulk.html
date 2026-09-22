@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PDF Bulk — Bulk Toolkit</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">📦 Bulk Toolkit</a>
+  <nav class="tool-nav" id="tool-nav"></nav>
+</header>
+
+<main class="wide">
+  <h1>PDF Bulk</h1>
+  <p class="subtitle">
+    Apply one operation to a whole batch of PDFs. Each file is run through the actual
+    <a href="../pdf/index.html">PDF Toolkit</a> tool in turn, right in your browser.
+    Everything still runs locally in your tab.
+  </p>
+
+  <div class="card">
+    <h2>1. Add PDFs</h2>
+    <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose PDF files">
+      <div><strong>Click to add</strong> or drag PDF files here (add more anytime)</div>
+      <input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden />
+    </div>
+    <ul class="file-list" id="queue-list" style="margin-top: 14px"></ul>
+  </div>
+
+  <div class="card" id="op-card" style="display: none">
+    <h2>2. Choose an operation</h2>
+    <div class="field">
+      <label>Operation</label>
+      <select id="op-select">
+        <option value="compress">Compress</option>
+        <option value="protect">Add password</option>
+      </select>
+    </div>
+
+    <div class="op-panel" data-op="compress">
+      <div class="field-row">
+        <div class="field">
+          <label>Resolution <span class="value-pill" id="dpi-input-pill">120 DPI</span></label>
+          <input type="range" id="dpi-input" min="72" max="200" step="4" value="120" />
+        </div>
+        <div class="field">
+          <label>JPEG quality <span class="value-pill" id="quality-input-pill">60%</span></label>
+          <input type="range" id="quality-input" min="20" max="95" step="5" value="60" />
+        </div>
+      </div>
+    </div>
+
+    <div class="op-panel" data-op="protect">
+      <div class="field">
+        <label>What do you want to do?</label>
+        <select id="mode-select">
+          <option value="add" selected>Add password protection</option>
+          <option value="remove">Remove password protection</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Current password</label>
+          <input type="text" id="current-password" placeholder="Required if the file is already protected" />
+        </div>
+        <div class="field">
+          <label>New password</label>
+          <input type="text" id="new-password" placeholder="Password to set" />
+        </div>
+      </div>
+      <div class="hint">The same password is applied to every file in the batch.</div>
+    </div>
+  </div>
+
+  <div class="card" id="process-card" style="display: none">
+    <h2>3. Process</h2>
+    <div class="queue-summary" id="queue-summary"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="start-btn" type="button">Start processing</button>
+      <button class="btn btn-secondary" id="download-zip-btn" type="button" style="display: none">
+        Download all as ZIP
+      </button>
+    </div>
+    <div class="status-line" id="status-line"></div>
+    <div id="error-banner"></div>
+  </div>
+</main>
+
+<footer class="page-footer">Runs locally in your browser. No files leave your device.</footer>
+
+<script src="lib/jszip.min.js"></script>
+<script src="nav.js"></script>
+<script src="js/bulk-common.js"></script>
+<script src="js/pdf-ops.js"></script>
+<script src="js/pdf-bulk.js"></script>
+</body>
+</html>
