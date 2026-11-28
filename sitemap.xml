@@ -4,6 +4,12 @@
     <loc>https://andy-and-terry.github.io/</loc>
   </url>
   <url>
+    <loc>https://andy-and-terry.github.io/games/</loc>
+  </url>
+  <url>
+    <loc>https://andy-and-terry.github.io/games/snake/</loc>
+  </url>
+  <url>
     <loc>https://andy-and-terry.github.io/tools/art/flow-field.html</loc>
   </url>
   <url>
@@ -217,6 +223,9 @@
     <loc>https://andy-and-terry.github.io/tools/scratchedit/privacy.html</loc>
   </url>
   <url>
+    <loc>https://andy-and-terry.github.io/tools/sgpsi/</loc>
+  </url>
+  <url>
     <loc>https://andy-and-terry.github.io/tools/text/base64-url-encoder.html</loc>
   </url>
   <url>
@@ -299,5 +308,8 @@
   </url>
   <url>
     <loc>https://andy-and-terry.github.io/tools/video/watermark.html</loc>
+  </url>
+  <url>
+    <loc>https://andy-and-terry.github.io/websearch/</loc>
   </url>
 </urlset>
