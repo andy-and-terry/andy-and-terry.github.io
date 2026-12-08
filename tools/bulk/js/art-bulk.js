@@ -13,8 +13,14 @@
   var queueSummary = document.getElementById("queue-summary");
   var resultGrid = document.getElementById("result-grid");
 
-  var items = []; // { id, seed, status, blob, error }
+  var items = []; // { id, seed, status, blob, url, error }
   var running = false;
+
+  function revokeItemUrls(list) {
+    list.forEach(function (item) {
+      if (item.url) URL.revokeObjectURL(item.url);
+    });
+  }
 
   function showError(msg) {
     errorBanner.innerHTML = "";
@@ -54,7 +60,7 @@
       stage.className = "thumb-stage";
       if (item.status === "done" && item.blob) {
         var img = document.createElement("img");
-        img.src = URL.createObjectURL(item.blob);
+        img.src = item.url;
         img.alt = "Seed " + item.seed;
         stage.appendChild(img);
       } else if (item.status === "processing") {
@@ -79,7 +85,7 @@
       if (item.status === "done" && item.blob) {
         var dl = document.createElement("a");
         dl.className = "dl";
-        dl.href = URL.createObjectURL(item.blob);
+        dl.href = item.url;
         dl.download = filenameFor(item);
         dl.textContent = "⬇";
         info.appendChild(dl);
@@ -145,6 +151,7 @@
     var startSeed = parseInt(startSeedInput.value, 10) || 0;
     var seeds = buildSeeds(count, mode, startSeed);
 
+    revokeItemUrls(items);
     items = seeds.map(function (seed, i) {
       return { id: i, seed: seed, status: "pending", blob: null, error: "" };
     });
@@ -159,6 +166,7 @@
 
       try {
         item.blob = await ArtOpsRunner.run(algo, item.seed);
+        item.url = URL.createObjectURL(item.blob);
         item.status = "done";
       } catch (err) {
         item.status = "error";

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Image Bulk — Bulk Toolkit</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">📦 Bulk Toolkit</a>
+  <nav class="tool-nav" id="tool-nav"></nav>
+</header>
+
+<main class="wide">
+  <h1>Image Bulk</h1>
+  <p class="subtitle">
+    Apply one operation to a whole batch of images. Each file is run through the actual
+    <a href="../image/index.html">Image Toolkit</a> tool in turn, right in your browser.
+    Everything still runs locally in your tab.
+  </p>
+
+  <div class="card">
+    <h2>1. Add images</h2>
+    <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose image files">
+      <div><strong>Click to add</strong> or drag image files here (add more anytime)</div>
+      <input type="file" id="file-input" accept="image/*,.heic,.heif" multiple hidden />
+    </div>
+    <ul class="file-list" id="queue-list" style="margin-top: 14px"></ul>
+  </div>
+
+  <div class="card" id="op-card" style="display: none">
+    <h2>2. Choose an operation</h2>
+    <div class="field">
+      <label>Operation</label>
+      <select id="op-select">
+        <option value="resize-compress">Resize / Compress</option>
+        <option value="convert">Convert</option>
+        <option value="background-remove">Background Remove</option>
+      </select>
+    </div>
+
+    <div class="op-panel" data-op="resize-compress">
+      <div class="field-row">
+        <div class="field">
+          <label>Width (px)</label>
+          <input type="number" id="width-input" min="1" value="1920" />
+        </div>
+        <div class="field">
+          <label>Height (px)</label>
+          <input type="number" id="height-input" min="1" value="1080" />
+        </div>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="lock-aspect" /> Lock aspect ratio</label>
+        <div class="hint">
+          Applied to every file as-is (each file isn't measured first), so mismatched values will stretch images
+          whose aspect ratio differs from width÷height.
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Output format</label>
+          <select id="resize-format-select">
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Quality <span class="value-pill" id="resize-quality-input-pill">80</span></label>
+          <input type="range" id="resize-quality-input" min="1" max="100" value="80" />
+        </div>
+      </div>
+    </div>
+
+    <div class="op-panel" data-op="convert">
+      <div class="field-row">
+        <div class="field">
+          <label>Output format</label>
+          <select id="convert-format-select">
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Quality <span class="value-pill" id="convert-quality-input-pill">85</span></label>
+          <input type="range" id="convert-quality-input" min="1" max="100" value="85" />
+        </div>
+      </div>
+    </div>
+
+    <div class="op-panel" data-op="background-remove">
+      <div class="hint">Cuts the subject out with an on-device ML model. No options to set — first run downloads the model, so it may take longer.</div>
+    </div>
+  </div>
+
+  <div class="card" id="process-card" style="display: none">
+    <h2>3. Process</h2>
+    <div class="queue-summary" id="queue-summary"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="start-btn" type="button">Start processing</button>
+      <button class="btn btn-secondary" id="download-zip-btn" type="button" style="display: none">
+        Download all as ZIP
+      </button>
+    </div>
+    <div class="status-line" id="status-line"></div>
+    <div id="error-banner"></div>
+  </div>
+</main>
+
+<footer class="page-footer">Runs locally in your browser. No files leave your device.</footer>
+
+<script src="lib/jszip.min.js"></script>
+<script src="nav.js"></script>
+<script src="js/bulk-common.js"></script>
+<script src="js/image-ops.js"></script>
+<script src="js/image-bulk.js"></script>
+</body>
+</html>

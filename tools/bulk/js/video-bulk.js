@@ -13,7 +13,7 @@
   var statusLine = document.getElementById("status-line");
   var errorBanner = document.getElementById("error-banner");
 
-  var queue = []; // { id, file, status, progress, statusText, error, blob, filename }
+  var queue = []; // { id, file, status, progress, statusText, error, blob, filename, url }
   var nextId = 1;
   var running = false;
 
@@ -61,6 +61,7 @@
 
   function removeItem(id) {
     queue = queue.filter(function (i) {
+      if (i.id === id && i.url) URL.revokeObjectURL(i.url);
       return i.id !== id;
     });
     renderQueue();
@@ -108,7 +109,7 @@
         var dl = document.createElement("a");
         dl.className = "btn btn-secondary";
         dl.textContent = "Download";
-        dl.href = URL.createObjectURL(item.blob);
+        dl.href = item.url;
         dl.download = item.filename;
         actions.appendChild(dl);
       } else if (item.status === "pending") {
@@ -262,6 +263,7 @@
         item.status = "done";
         item.blob = result.blob;
         item.filename = result.filename;
+        item.url = URL.createObjectURL(result.blob);
         item.progress = 1;
       } catch (err) {
         item.status = "error";
