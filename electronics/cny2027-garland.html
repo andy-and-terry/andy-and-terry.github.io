@@ -72,12 +72,12 @@
   <section>
     <h2>Prices</h2>
     <table>
-      <thead><tr><th>Item</th><th class="num">Order before 29 Dec</th><th class="num">Later (while spares last)</th></tr></thead>
+      <thead><tr><th>Item</th><th class="num">Before 29 Dec</th><th class="num">29 Dec to 12 Jan</th><th class="num">After 12 Jan</th></tr></thead>
       <tbody>
-        <tr><td>Controller, USB-C power</td><td class="num">$3.00</td><td class="num">$4.00</td></tr>
-        <tr><td>Controller, 2 &times; AA power</td><td class="num">$7.00</td><td class="num">$9.00</td></tr>
-        <tr><td>Controller, USB-C and 2 &times; AA</td><td class="num">$7.50</td><td class="num">$9.50</td></tr>
-        <tr><td>Ornament (lantern, ingot or goat)</td><td class="num">$1.50</td><td class="num">$2.00</td></tr>
+        <tr><td>Controller, 2 &times; AA power</td><td class="num">$7.00</td><td class="num">$9.00</td><td class="num">Ask me</td></tr>
+        <tr><td>Controller, USB-C and 2 &times; AA</td><td class="num">$7.50</td><td class="num">$9.50</td><td class="num">Ask me</td></tr>
+        <tr><td>Controller, USB-C power</td><td class="num">$3.00</td><td class="num">$4.00</td><td class="num">Ask me</td></tr>
+        <tr><td>Ornament (lantern, ingot or goat)</td><td class="num">$3.30</td><td class="num">$4.00</td><td class="num">Ask me</td></tr>
       </tbody>
     </table>
     <p class="note">Batteries are not included. Music add-on: coming soon, tell me if you want one.</p>
@@ -87,9 +87,9 @@
     <h2>Order</h2>
     <p class="note">This page works out your total. It does not send anything by itself: press "Copy my order" and send the text to me.</p>
 
-    <label class="opt"><input type="radio" name="power" value="usb" checked><span><b>USB-C</b><small>Cheapest. Needs a 5V charger or USB port.</small></span></label>
-    <label class="opt"><input type="radio" name="power" value="aa"><span><b>2 &times; AA</b><small>For places with no socket. Batteries not included.</small></span></label>
+    <label class="opt"><input type="radio" name="power" value="aa" checked><span><b>2 &times; AA</b><small>For places with no socket. Batteries not included.</small></span></label>
     <label class="opt"><input type="radio" name="power" value="both"><span><b>Both</b><small>USB-C and 2 &times; AA on the same controller.</small></span></label>
+    <label class="opt"><input type="radio" name="power" value="usb"><span><b>USB-C</b><small>Needs a 5V charger or USB port.</small></span></label>
 
     <label class="field" for="ctrl">Controllers</label>
     <input type="number" id="ctrl" min="1" max="10" value="1">
@@ -113,7 +113,9 @@
 
   <section>
     <h2>Dates</h2>
-    <p>Orders close for the early price on <b>28 December 2026</b>. I plan to place the batch order in early January and deliver in late January, before Chinese New Year on 6 February 2027. Dates depend on the factory, so I will message you if anything changes.</p>
+    <p>Limited-time ordering. The early price ends on <b>28 December 2026</b>. From 29 December to <b>12 January 2027</b> you can still order at the later price. Orders close on 12 January. I will place the batch order right after that and aim to deliver before Chinese New Year on 6 February 2027. Dates depend on the factory, so I will message you if anything changes.</p>
+    <p>Missed the cutoff? Message me. A late set costs a lot more. There is no guarantee: if there is no stock left, or I cannot deliver it before Chinese New Year, then I cannot make it and I am not responsible for the missed date. In that case you only pay if I confirm your set, and any money you have sent is returned.</p>
+    <p><b>No stress:</b> you only pay a deposit to reserve your set. I will message you at every step, so you never have to chase me. If your order cannot be ready before Chinese New Year, you can get your deposit back in full.</p>
   </section>
 </main>
 
@@ -122,15 +124,16 @@
 <script>
 (function(){
   // Early price ends after 28 Dec 2026 (local time).
-  var cutoff = new Date(2026, 11, 29, 0, 0, 0);
-  var early = new Date() < cutoff;
+  var now = new Date();
+  var early = now < new Date(2026, 11, 29, 0, 0, 0);
+  var closed = now >= new Date(2027, 0, 13, 0, 0, 0);
   var banner = document.getElementById('banner');
   banner.className = 'banner ' + (early ? 'early' : 'late');
-  banner.textContent = early ? 'Order before 29 December and save.' : 'Early prices have ended. Late orders only while spares last.';
+  banner.textContent = early ? 'Order before 29 December and save.' : (closed ? 'Orders are closed. Message me if you still want one: it costs much more.' : 'Early prices have ended. Orders close on 12 January.');
 
   var P = early
-    ? {usb:3, aa:7, both:7.5, orn:1.5}
-    : {usb:4, aa:9, both:9.5, orn:2};
+    ? {usb:3, aa:7, both:7.5, orn:3.3}
+    : {usb:4, aa:9, both:9.5, orn:4};
   var names = {usb:'USB-C controller', aa:'2 x AA controller', both:'USB-C + 2 x AA controller'};
   var $ = function(id){return document.getElementById(id);};
 
@@ -144,7 +147,7 @@
   function update(){
     var s = state();
     var a = P[s.power]*s.c, b = P.orn*s.o;
-    $('total').textContent = 'Total: ' + money(a+b);
+    $('total').textContent = closed ? 'Orders closed: message me for a price' : 'Total: ' + money(a+b);
     $('lines').textContent = s.c + ' x ' + names[s.power] + ' = ' + money(a) + '   |   ' + s.o + ' x ornament = ' + money(b);
     $('warn').textContent = s.o > 5*s.c ? 'One controller runs up to 5 ornaments. Add more controllers or fewer ornaments.' : '';
   }
@@ -158,7 +161,7 @@
       'Name: ' + ($('name').value || '-') + '\n' +
       s.c + ' x ' + names[s.power] + ' (' + money(P[s.power]) + ' each)\n' +
       s.o + ' x ornament (' + money(P.orn) + ' each)\n' +
-      'Total: ' + money(a+b) + (early ? ' (early price)' : ' (late price)') + '\n' +
+      'Total: ' + money(a+b) + (closed ? ' (after cutoff: price to be agreed)' : early ? ' (early price)' : ' (late price)') + '\n' +
       'Notes: ' + ($('msg').value || '-');
     $('out').hidden = false; $('out').textContent = t;
     if (navigator.clipboard) { navigator.clipboard.writeText(t).catch(function(){}); }
