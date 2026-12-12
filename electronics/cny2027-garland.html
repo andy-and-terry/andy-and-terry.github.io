@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNY 2027 LED Garland</title>
+<style>
+  :root{--red:#b3141b;--deep:#7d0d12;--gold:#e8b84a;--cream:#fff7e6;--ink:#2a1a14}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+  header{background:linear-gradient(160deg,var(--red),var(--deep));color:#fff;text-align:center;padding:56px 20px 48px;border-bottom:6px solid var(--gold)}
+  header h1{margin:0 0 8px;font-size:clamp(28px,6vw,46px);letter-spacing:.5px}
+  header p{margin:0 auto;max-width:560px;font-size:18px;opacity:.95}
+  .zh{color:var(--gold);font-size:22px;letter-spacing:6px;margin-bottom:10px}
+  main{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+  section{background:#fff;border:1px solid #f0dcae;border-radius:14px;padding:22px;margin-bottom:22px}
+  h2{margin:0 0 12px;color:var(--deep);font-size:22px}
+  .banner{border-radius:10px;padding:12px 16px;font-weight:600;margin-bottom:22px}
+  .banner.early{background:#fff0c2;border:1px solid var(--gold)}
+  .banner.late{background:#f4e3e3;border:1px solid #d9a3a3}
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .how div{background:var(--cream);border-radius:10px;padding:14px}
+  .how b{display:block;color:var(--red);margin-bottom:4px}
+  .render{display:flex;align-items:center;justify-content:center;min-height:180px;background:var(--cream);border:2px dashed #e5cf98;border-radius:10px;color:#8a6d2b;text-align:center;padding:12px}
+  .render img{max-width:100%;border-radius:8px}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:9px 8px;border-bottom:1px solid #f0dcae;text-align:left}
+  th{color:var(--deep);font-size:14px}
+  td.num,th.num{text-align:right}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #f0dcae;border-radius:10px;margin-bottom:8px;cursor:pointer}
+  .opt input{margin-top:5px}
+  .opt small{display:block;color:#6d5a4d}
+  label.field{display:block;margin:14px 0 4px;font-weight:600}
+  input[type=number],input[type=text],textarea{width:100%;padding:10px;border:1px solid #d9c48a;border-radius:8px;font:inherit}
+  .total{font-size:26px;font-weight:700;color:var(--red);margin:14px 0 4px}
+  button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{background:var(--deep)}
+  button.alt{background:#fff;color:var(--red);border:2px solid var(--red)}
+  .warn{color:#9a5a00;font-weight:600;min-height:1.4em}
+  .note{font-size:14px;color:#6d5a4d}
+  pre{white-space:pre-wrap;background:var(--cream);padding:12px;border-radius:8px;border:1px solid #f0dcae}
+  footer{text-align:center;color:#6d5a4d;font-size:13px;padding:0 18px 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="zh">新年快乐</div>
+  <h1>CNY 2027 LED Garland</h1>
+  <p>Plug-together light ornaments for Chinese New Year. Plug in as many as you like, press the button to change the pattern.</p>
+</header>
+
+<main>
+  <div id="banner" class="banner"></div>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="how">
+      <div><b>1. Plug in</b>Each ornament has an IN and an OUT plug. Chain them one after another on a 3-wire cable.</div>
+      <div><b>2. Power</b>Run it from USB-C, from 2 &times; AA batteries, or have both on one controller.</div>
+      <div><b>3. Press the button</b>The controller changes the colours and patterns. Brightness is kept low to protect the batteries.</div>
+    </div>
+    <p class="note">Indoor use only. One controller runs up to 5 ornaments. Chargers are not included: for USB-C, use your own 5V phone charger.</p>
+  </section>
+
+  <section>
+    <h2>Preview</h2>
+    <div class="render" id="render">
+      <span id="renderFallback">3D preview coming soon.<!--<br>(Put a picture of your board at <b>renders/ornament.png</b> and it will appear here.)--></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prices</h2>
+    <table>
+      <thead><tr><th>Item</th><th class="num">Order before 29 Dec</th><th class="num">Later (while spares last)</th></tr></thead>
+      <tbody>
+        <tr><td>Controller, USB-C power</td><td class="num">$3.00</td><td class="num">$4.00</td></tr>
+        <tr><td>Controller, 2 &times; AA power</td><td class="num">$7.00</td><td class="num">$9.00</td></tr>
+        <tr><td>Controller, USB-C and 2 &times; AA</td><td class="num">$7.50</td><td class="num">$9.50</td></tr>
+        <tr><td>Ornament (lantern, ingot or goat)</td><td class="num">$1.50</td><td class="num">$2.00</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Batteries are not included. Music add-on: coming soon, tell me if you want one.</p>
+  </section>
+
+  <section>
+    <h2>Order</h2>
+    <p class="note">This page works out your total. It does not send anything by itself: press "Copy my order" and send the text to me.</p>
+
+    <label class="opt"><input type="radio" name="power" value="usb" checked><span><b>USB-C</b><small>Cheapest. Needs a 5V charger or USB port.</small></span></label>
+    <label class="opt"><input type="radio" name="power" value="aa"><span><b>2 &times; AA</b><small>For places with no socket. Batteries not included.</small></span></label>
+    <label class="opt"><input type="radio" name="power" value="both"><span><b>Both</b><small>USB-C and 2 &times; AA on the same controller.</small></span></label>
+
+    <label class="field" for="ctrl">Controllers</label>
+    <input type="number" id="ctrl" min="1" max="10" value="1">
+    <label class="field" for="orn">Ornaments</label>
+    <input type="number" id="orn" min="0" max="50" value="3">
+    <div class="warn" id="warn"></div>
+
+    <label class="field" for="name">Your name</label>
+    <input type="text" id="name" placeholder="Name">
+    <label class="field" for="msg">Notes (shapes you prefer, cable length)</label>
+    <textarea id="msg" rows="3" placeholder="e.g. 2 lanterns and 1 goat"></textarea>
+
+    <div class="total" id="total"></div>
+    <div class="note" id="lines"></div>
+    <p>
+      <button id="copy">Copy my order</button>
+    </p>
+    <pre id="out" hidden></pre>
+    <p class="note">Send your order to: <b id="contact">yucheng.lee29@gmail.com</b></p>
+  </section>
+
+  <section>
+    <h2>Dates</h2>
+    <p>Orders close for the early price on <b>28 December 2026</b>. I plan to place the batch order in early January and deliver in late January, before Chinese New Year on 6 February 2027. Dates depend on the factory, so I will message you if anything changes.</p>
+  </section>
+</main>
+
+<footer>Made by Yu Cheng in Singapore. Hobby product: not a toy, keep away from young children.</footer>
+
+<script>
+(function(){
+  // Early price ends after 28 Dec 2026 (local time).
+  var cutoff = new Date(2026, 11, 29, 0, 0, 0);
+  var early = new Date() < cutoff;
+  var banner = document.getElementById('banner');
+  banner.className = 'banner ' + (early ? 'early' : 'late');
+  banner.textContent = early ? 'Order before 29 December and save.' : 'Early prices have ended. Late orders only while spares last.';
+
+  var P = early
+    ? {usb:3, aa:7, both:7.5, orn:1.5}
+    : {usb:4, aa:9, both:9.5, orn:2};
+  var names = {usb:'USB-C controller', aa:'2 x AA controller', both:'USB-C + 2 x AA controller'};
+  var $ = function(id){return document.getElementById(id);};
+
+  function money(n){return '$' + n.toFixed(2);}
+  function state(){
+    var power = document.querySelector('input[name=power]:checked').value;
+    var c = Math.max(1, parseInt($('ctrl').value,10) || 1);
+    var o = Math.max(0, parseInt($('orn').value,10) || 0);
+    return {power:power,c:c,o:o};
+  }
+  function update(){
+    var s = state();
+    var a = P[s.power]*s.c, b = P.orn*s.o;
+    $('total').textContent = 'Total: ' + money(a+b);
+    $('lines').textContent = s.c + ' x ' + names[s.power] + ' = ' + money(a) + '   |   ' + s.o + ' x ornament = ' + money(b);
+    $('warn').textContent = s.o > 5*s.c ? 'One controller runs up to 5 ornaments. Add more controllers or fewer ornaments.' : '';
+  }
+  document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',update);});
+  update();
+
+  $('copy').addEventListener('click', function(){
+    var s = state();
+    var a = P[s.power]*s.c, b = P.orn*s.o;
+    var t = 'CNY 2027 LED Garland order\n' +
+      'Name: ' + ($('name').value || '-') + '\n' +
+      s.c + ' x ' + names[s.power] + ' (' + money(P[s.power]) + ' each)\n' +
+      s.o + ' x ornament (' + money(P.orn) + ' each)\n' +
+      'Total: ' + money(a+b) + (early ? ' (early price)' : ' (late price)') + '\n' +
+      'Notes: ' + ($('msg').value || '-');
+    $('out').hidden = false; $('out').textContent = t;
+    if (navigator.clipboard) { navigator.clipboard.writeText(t).catch(function(){}); }
+  });
+
+  // Show a render if one exists; otherwise keep the placeholder text.
+  var img = new Image();
+  img.onload = function(){ var r=$('render'); r.textContent=''; img.alt='Ornament 3D render'; r.appendChild(img); };
+  img.src = '../renders/ornament.png';
+})();
+</script>
+</body>
+</html>
